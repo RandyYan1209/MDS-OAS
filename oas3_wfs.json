@@ -1,0 +1,154 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "國土測繪圖資 WFS 服務",
+    "version": "1.0.0",
+    "description": "提供 OGC WFS 標準服務，支援 GetCapabilities 與 GetFeature。"
+  },
+  "servers": [
+    {
+      "url": "https://wfs.nlsc.gov.tw/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "WFS",
+      "description": "Web Feature Service 標準服務"
+    }
+  ],
+  "paths": {
+    "/WFS": {
+      "get": {
+        "operationId": "MapsWFS_KVP",
+        "summary": "取得 WFS 詮釋資料 / 向量圖資",
+        "description": "依 WFS 標準，取得 WFS 詮釋資料或是指定圖層的向量圖資。",
+        "tags": [
+          "WFS"
+        ],
+        "parameters": [
+          {
+            "name": "SERVICE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WFS"
+              ]
+            },
+            "description": "服務名稱"
+          },
+          {
+            "name": "REQUEST",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GetCapabilities",
+                "GetFeature",
+                "DescribeFeatureType"
+              ]
+            },
+            "description": "操作類型"
+          },
+          {
+            "name": "VERSION",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1.0.0",
+                "1.1.0",
+                "2.0.0"
+              ]
+            },
+            "description": "服務版本"
+          },
+          {
+            "name": "TYPENAME",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "WFS:VILLAGE_NLSC"
+            },
+            "description": "圖層名稱(WFS 1.x)"
+          },
+          {
+            "name": "TYPENAMES",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "WFS:VILLAGE_NLSC"
+            },
+            "description": "圖層名稱(WFS 2.0)"
+          },
+          {
+            "name": "SRSNAME",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "EPSG:4326"
+            },
+            "description": "坐標系統"
+          },
+          {
+            "name": "OUTPUTFORMAT",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "application/gml+xml"
+            },
+            "description": "輸出圖資格式"
+          },
+          {
+            "name": "FILTER",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "\u003cogc:filter xmlns:ogc\u003d\"http://www.opengis.net/ogc\"\u003e \u003cogc:propertyisequalto\u003e\u003cogc:propertyname\u003epolygon\u003c/ogc:propertyname\u003e\u003cogc:literal\u003e120.637341,24.151219 120.632309,24.151189 120.634315,24.154714\u003c/ogc:literal\u003e\u003c/ogc:propertyisequalto\u003e\u003c/ogc:filter\u003e"
+            },
+            "description": "過濾條件"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "成功回傳 WFS 向量圖資"
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+  }
+}

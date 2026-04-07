@@ -1,0 +1,265 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "國土測繪圖資 WMTS 服務",
+    "version": "1.0.0",
+    "description": "提供 OGC WMTS 標準服務，支援 GetCapabilities 與 GetTile。"
+  },
+  "servers": [
+    {
+      "url": "https://wmts.nlsc.gov.tw/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "WMTS",
+      "description": "Web Map Tile Service 標準服務"
+    }
+  ],
+  "paths": {
+    "/wmts": {
+      "get": {
+        "operationId": "MapsWMTS_KVP",
+        "summary": "取得 WMTS 詮釋資料 / 圖磚",
+        "description": "依 WMTS 標準，取得 WMTS 詮釋資料或是指定圖層、縮放層級與行列的圖磚。",
+        "tags": [
+          "WMTS"
+        ],
+        "parameters": [
+          {
+            "name": "SERVICE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WMTS"
+              ]
+            },
+            "description": "服務名稱"
+          },
+          {
+            "name": "REQUEST",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GetCapabilities",
+                "GetTile"
+              ]
+            },
+            "description": "操作類型"
+          },
+          {
+            "name": "VERSION",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1.0.0"
+              ]
+            },
+            "description": "服務版本"
+          },
+          {
+            "name": "LAYER",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "EMAP"
+            },
+            "description": "圖層名稱"
+          },
+          {
+            "name": "STYLE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "default"
+            },
+            "description": "樣式名稱"
+          },
+          {
+            "name": "TILEMATRIXSET",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "GoogleMapsCompatible"
+            },
+            "description": "圖磚切割資訊名稱"
+          },
+          {
+            "name": "TILEMATRIX",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "15"
+            },
+            "description": "縮放層級 (zoom level)"
+          },
+          {
+            "name": "TILEROW",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 14127
+            },
+            "description": "圖磚行號"
+          },
+          {
+            "name": "TILECOL",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 27366
+            },
+            "description": "圖磚列號"
+          },
+          {
+            "name": "FORMAT",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image/png",
+                "image/jpeg"
+              ],
+              "default": "image/png"
+            },
+            "description": "輸出圖磚格式"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "成功回傳 WMTS 圖磚"
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    },
+    "/wmts/{Layer}/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}": {
+      "get": {
+        "operationId": "MapsWMTS_RESTful",
+        "summary": "取得 WMTS 圖磚",
+        "description": "依 WMTS 標準，取得指定圖層、縮放層級與行列的圖磚。",
+        "tags": [
+          "WMTS"
+        ],
+        "parameters": [
+          {
+            "name": "Layer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "EMAP"
+            },
+            "description": "圖層名稱"
+          },
+          {
+            "name": "Style",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "default"
+            },
+            "description": "樣式名稱"
+          },
+          {
+            "name": "TileMatrixSet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "GoogleMapsCompatible"
+            },
+            "description": "圖磚切割資訊名稱"
+          },
+          {
+            "name": "TileMatrix",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "15"
+            },
+            "description": "縮放層級 (zoom level)"
+          },
+          {
+            "name": "TileRow",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 14127
+            },
+            "description": "圖磚行號"
+          },
+          {
+            "name": "TileCol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 27366
+            },
+            "description": "圖磚列號"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "成功回傳 WMTS 圖磚"
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "指定範圍3D建物模型轉服務",
+    "description": "本文件描述一個 API：\n1. 指定範圍3D建物模型轉服務 API\n",
+    "version": "1.0.0",
+    "x-unique-id": "3DMAPS3DBUILD"
+  },
+  "servers": [
+    {
+      "url": "https://download03.nlsc.gov.tw/WebApi",
+      "description": "WebAPI 環境主機"
+    }
+  ],
+  "paths": {
+	"/PartialBuildingService/Transfer_Request/SelectByCircle/i3s": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByCircle"], 
+        "summary": "圓形範圍選取建物轉 i3s 服務",
+        "description": "用來進行圓形範圍選取建物轉 i3s 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByCircle_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "i3s"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByCircle/3dtiles": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByCircle"], 
+        "summary": "圓形範圍選取建物轉 3dtiles 服務",
+        "description": "用來進行圓形範圍選取建物轉 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByCircle_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "3dtiles"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/PartialBuildingService/Transfer_Request/SelectByCircle/both": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByCircle"], 
+        "summary": "圓形範圍選取建物轉 i3s 與 3dtiles 服務",
+        "description": "用來進行圓形範圍選取建物轉 i3s 與 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByCircle_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "both"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPoint/i3s": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPoint"], 
+        "summary": "指定點位選取建物轉 i3s 服務",
+        "description": "用來進行指定點位選取建物轉 i3s 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPoint_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "i3s"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPoint/3dtiles": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPoint"], 
+        "summary": "指定點位選取建物轉 3dtiles 服務",
+        "description": "用來進行指定範圍建物轉 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPoint_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "3dtiles"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPoint/both": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPoint"], 
+        "summary": "指定點位選取建物轉 i3s 與 3dtiles 服務",
+        "description": "用來進行指定範圍建物轉 i3s 與 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPoint_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "both"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPolygon/i3s": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPolygon"], 
+        "summary": "多邊形範圍選取建物轉 i3s 服務",
+        "description": "用來進行多邊形範圍選取建物轉 i3s 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPolygon_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "i3s"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPolygon/3dtiles": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPolygon"], 
+        "summary": "多邊形範圍選取建物轉 3dtiles 服務",
+        "description": "用來進行多邊形範圍選取建物轉 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPolygon_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "3dtiles"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/PartialBuildingService/Transfer_Request/SelectByPolygon/both": {
+      "post": {
+		"tags": ["Transfer_Request/SelectByPolygon"], 
+        "summary": "多邊形範圍選取建物轉 i3s 與 3dtiles 服務",
+        "description": "用來進行多邊形範圍選取建物轉 i3s 與 3dtiles 服務。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialBuildingService_Transfer_Request_SelectByPolygon_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功或失敗回應",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                },
+                "examples": {
+                  "successExample": {
+                    "summary": "成功範例",
+                    "value": {
+                      "Data": {
+                        "request_service": "both"
+                      },
+                      "Status": {
+                        "Code": 200,
+                        "Message": "success"
+                      }
+                    }
+                  },
+                  "failureExample": {
+                    "summary": "失敗範例",
+                    "value": {
+                      "Data": "The number of buildings filtered by this condition is 0. Please reconfirm the condition.",
+                      "Status": {
+                        "Code": 400,
+                        "Message": "Bad Request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PartialBuildingService_Transfer_Request_SelectByCircle_body": {
+        "required": [
+          "APIKey",
+          "coordinates",
+          "distance",
+          "epsg",
+          "layername"
+        ],
+        "type": "object",
+        "properties": {
+          "distance": {
+            "type": "number",
+            "example": 50
+          },
+          "epsg": {
+            "type": "integer",
+            "example": 4326
+          },
+          "coordinates": {
+            "type": "array",
+            "description": "經緯度座標，格式為 [經度, 緯度]",
+            "example": [
+              120.79499832437381,
+              24.526747460510023
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "layername": {
+            "type": "string",
+            "example": "111_苗栗縣"
+          },
+          "APIKey": {
+            "type": "string",
+            "example": "6mksaggaxxqepsf4dqkgn3g8akcg99rs"
+          }
+        }
+      },
+	  "PartialBuildingService_Transfer_Request_SelectByPoint_body": {
+        "required": [
+          "APIKey",
+          "coordinates",
+          "distance",
+          "epsg",
+          "layername"
+        ],
+        "type": "object",
+        "properties": {
+          "distance": {
+            "type": "number",
+            "example": 50
+          },
+          "epsg": {
+            "type": "integer",
+            "example": 4326
+          },
+          "coordinates": {
+            "type": "array",
+            "description": "經緯度座標，格式為 [經度, 緯度]",
+            "example": [
+              120.79499832437381,
+              24.526747460510023
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "layername": {
+            "type": "string",
+            "example": "111_苗栗縣"
+          },
+          "APIKey": {
+            "type": "string",
+            "example": "6mksaggaxxqepsf4dqkgn3g8akcg99rs"
+          }
+        }
+      },
+	  "PartialBuildingService_Transfer_Request_SelectByPolygon_body": {
+        "required": [
+          "APIKey",
+          "coordinates",
+          "epsg",
+          "layername"
+        ],
+        "type": "object",
+        "properties": {
+          "epsg": {
+            "type": "integer",
+            "example": 4326
+          },
+          "coordinates": {
+            "type": "array",
+            "description": "經緯度座標，格式為 [[經度, 緯度]]",
+            "example": [
+				[
+					120.81403941638234,
+					24.555593004696576
+				],
+				[
+					120.8142169068409,
+					24.555043091884258
+				],
+				[
+					120.81462035975653,
+					24.55507068736057
+				],
+				[
+					120.81436901082441,
+					24.55569210301158
+				],
+				[
+					120.81403941638234,
+					24.555593004696576
+				]
+			],
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "layername": {
+            "type": "string",
+            "example": "111_苗栗縣"
+          },
+          "APIKey": {
+            "type": "string",
+            "example": "6mksaggaxxqepsf4dqkgn3g8akcg99rs"
+          }
+        }
+      },
+      "inline_response_200": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}

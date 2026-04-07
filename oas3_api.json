@@ -1,0 +1,4750 @@
+{
+  "info": {
+    "description": "內政部國土測繪中心為整合應用臺灣通用電子地圖、國土利用現況調查成果圖、基本地形圖、地籍圖等核心、基礎圖資， 建置「國土測繪圖資服務雲」 (https://maps.nlsc.gov.tw)，並發布OGC WMS、WMTS、WFS等圖資服務及各類API供各界介接運用。 上述各項服務建置在雲端，利用雲端主機快速存取及穩定運作特性，達成1天24小時，全年無休之線上服務及應用的目標。",
+    "title": "國土測繪圖資服務雲 介接服務說明",
+    "version": "v1"
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/idc/TextQueryMap/{queryString}": {
+      "get": {
+        "description": "模糊檢索",
+        "operationId": "MapsADR_001",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryMapList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryMap/{queryString}/{number}": {
+      "get": {
+        "description": "模糊檢索",
+        "operationId": "MapsADR_001_1",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為10)",
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryMapList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryMap/{queryString}/{number}/{county}": {
+      "get": {
+        "description": "模糊檢索",
+        "operationId": "MapsADR_001_2",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為10)",
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryMapList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryMap/{queryString}/{number}/{x84}/{y84}": {
+      "get": {
+        "description": "模糊檢索",
+        "operationId": "MapsADR_001_3",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為10)",
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "參考點WGS84_X",
+            "in": "path",
+            "name": "x84",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "參考點WGS84_Y",
+            "in": "path",
+            "name": "y84",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryMapList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryAddress/{queryString}": {
+      "get": {
+        "description": "門牌服務－模糊檢索",
+        "operationId": "MapsADR_002",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryAddressList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "門牌服務－模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryAddress/{queryString}/{num}": {
+      "get": {
+        "description": "門牌服務－模糊檢索",
+        "operationId": "MapsADR_002_1",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為10)",
+            "in": "path",
+            "name": "num",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryAddressList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "門牌服務－模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/TextQueryAddress/{queryString}/{num}/{county}": {
+      "get": {
+        "description": "門牌服務－模糊檢索",
+        "operationId": "MapsADR_002_2",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為10)",
+            "in": "path",
+            "name": "num",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextQueryAddressList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "門牌服務－模糊檢索",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/ListRoad/{county}/{town}": {
+      "get": {
+        "description": "門牌服務－路名清單",
+        "operationId": "MapsADR_003",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼",
+            "in": "path",
+            "name": "town",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "門牌服務－路名清單",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/ListRoadLaneAlley/{county}/{town}/{road}": {
+      "get": {
+        "description": "門牌服務－巷弄清單",
+        "operationId": "MapsADR_004",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼",
+            "in": "path",
+            "name": "town",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "道路名稱",
+            "in": "path",
+            "name": "road",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadLaneAlleyList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "門牌服務－巷弄清單",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/PointQueryAddr": {
+      "get": {
+        "description": "坐標回傳門牌服務－點坐標",
+        "operationId": "MapsADR_005",
+        "parameters": [
+          {
+            "description": "點坐標 X",
+            "in": "query",
+            "name": "oPX",
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "點坐標Y",
+            "in": "query",
+            "name": "oPY",
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "搜尋範圍公尺",
+            "in": "query",
+            "name": "oBuffer",
+            "schema": {
+              "default": "200",
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標系統",
+            "in": "query",
+            "name": "oSRS",
+            "schema": {
+              "default": "EPSG:4326",
+              "type": "string"
+            }
+          },
+          {
+            "description": "資料格式",
+            "in": "query",
+            "name": "oResultDataType",
+            "schema": {
+              "default": "geojson",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－點坐標",
+        "tags": [
+          "ADR"
+        ]
+      },
+      "post": {
+        "description": "坐標回傳門牌服務－點坐標",
+        "operationId": "MapsADR_005_1",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "oBuffer": {
+                    "default": "200",
+                    "type": "string"
+                  },
+                  "oPX": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "oPY": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "oResultDataType": {
+                    "default": "geojson",
+                    "type": "string"
+                  },
+                  "oSRS": {
+                    "default": "EPSG:4326",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－點坐標",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/LineQueryAddr": {
+      "get": {
+        "description": "坐標回傳門牌服務－線坐標",
+        "operationId": "MapsADR_006",
+        "parameters": [
+          {
+            "description": "坐標集合",
+            "in": "query",
+            "name": "oLineXY_List",
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "搜尋範圍公尺",
+            "in": "query",
+            "name": "oBuffer",
+            "schema": {
+              "default": "200",
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標系統",
+            "in": "query",
+            "name": "oSRS",
+            "schema": {
+              "default": "EPSG:4326",
+              "type": "string"
+            }
+          },
+          {
+            "description": "資料格式",
+            "in": "query",
+            "name": "oResultDataType",
+            "schema": {
+              "default": "geojson",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－線坐標",
+        "tags": [
+          "ADR"
+        ]
+      },
+      "post": {
+        "description": "坐標回傳門牌服務－線坐標",
+        "operationId": "MapsADR_006_1",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "oBuffer": {
+                    "default": "200",
+                    "type": "string"
+                  },
+                  "oLineXY_List": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "oResultDataType": {
+                    "default": "geojson",
+                    "type": "string"
+                  },
+                  "oSRS": {
+                    "default": "EPSG:4326",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－線坐標",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/idc/PolygonQueryAddr": {
+      "get": {
+        "description": "坐標回傳門牌服務－面坐標",
+        "operationId": "MapsADR_007",
+        "parameters": [
+          {
+            "description": "坐標集合",
+            "in": "query",
+            "name": "oPolygonXY_List",
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "搜尋範圍公尺",
+            "in": "query",
+            "name": "oBuffer",
+            "schema": {
+              "default": "50",
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標系統",
+            "in": "query",
+            "name": "oSRS",
+            "schema": {
+              "default": "EPSG:4326",
+              "type": "string"
+            }
+          },
+          {
+            "description": "資料格式",
+            "in": "query",
+            "name": "oResultDataType",
+            "schema": {
+              "default": "geojson",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－面坐標",
+        "tags": [
+          "ADR"
+        ]
+      },
+      "post": {
+        "description": "坐標回傳門牌服務－面坐標",
+        "operationId": "MapsADR_007_1",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "oBuffer": {
+                    "default": "50",
+                    "type": "string"
+                  },
+                  "oPolygonXY_List": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "oResultDataType": {
+                    "default": "geojson",
+                    "type": "string"
+                  },
+                  "oSRS": {
+                    "default": "EPSG:4326",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "坐標回傳門牌服務－面坐標",
+        "tags": [
+          "ADR"
+        ]
+      }
+    },
+    "/dmaps/CadasMapPosition/{county}/{sect}/{landno}": {
+      "get": {
+        "description": "指定地號查詢位置",
+        "operationId": "MapsCAD_001",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadsPositionItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定地號查詢位置",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasMapPosition/{county}/{sect}/{landno}/{epsg}": {
+      "get": {
+        "description": "指定地號查詢位置",
+        "operationId": "MapsCAD_001_1",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadsPositionItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定地號查詢位置",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasMapImage/{county}/{sect}/{landno}": {
+      "get": {
+        "description": "指定地號查詢著色圖",
+        "operationId": "MapsCAD_002",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadasMapImageItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定地號查詢著色圖",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/S_Maps_WebService/qryLand/GetLandNO/{x}/{y}": {
+      "get": {
+        "description": "單點坐標查詢地段號",
+        "operationId": "MapsCAD_003",
+        "parameters": [
+          {
+            "description": "經度",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "description": "緯度",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LISERVICERSGMSG"
+                }
+              }
+            },
+            "description": "成功回傳"
+          }
+        },
+        "summary": "單點坐標查詢地段號",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/S_Maps_WebService/qryLand/GetLandPositionLongitudeLatitude/{city}/{sect}/{landno}": {
+      "get": {
+        "description": "地段號查詢坐標",
+        "operationId": "MapsCAD_004",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "city",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼或簡式)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LISERVICERSGMSG_2"
+                }
+              }
+            },
+            "description": "成功回傳"
+          }
+        },
+        "summary": "地段號查詢坐標",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/S_Maps/qryTileMapIndex": {
+      "get": {
+        "description": "坐標查地段號 / 地段號宗地定位",
+        "operationId": "MapsCAD_005_006",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "description": "查詢類型",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                2
+              ]
+            }
+          },
+          {
+            "name": "flag",
+            "in": "query",
+            "required": true,
+            "description": "查詢旗標(1\u003d坐標查地段號，2\u003d地段號宗地定位)",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "description": "縣市代碼(flag\u003d1 時必填)",
+            "in": "query",
+            "name": "county",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "B"
+            }
+          },
+          {
+            "description": "經度(flag\u003d1 時必填)",
+            "in": "query",
+            "name": "x",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "format": "double",
+              "example": 120.634413
+            }
+          },
+          {
+            "description": "緯度(flag\u003d1 時必填)",
+            "in": "query",
+            "name": "y",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "format": "double",
+              "example": 24.153282
+            }
+          },
+          {
+            "name": "office",
+            "in": "query",
+            "required": false,
+            "description": "地政事務所代碼(flag\u003d2 時必填)",
+            "schema": {
+              "type": "string",
+              "example": "BC"
+            }
+          },
+          {
+            "name": "sect",
+            "in": "query",
+            "required": false,
+            "description": "地段代碼(flag\u003d2 時必填)",
+            "schema": {
+              "type": "string",
+              "example": "2013"
+            }
+          },
+          {
+            "name": "landno",
+            "in": "query",
+            "required": false,
+            "description": "地號8碼(flag\u003d2 時必填)",
+            "schema": {
+              "type": "string",
+              "example": "03420000"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QryTileMapIndexResponse"
+                }
+              }
+            },
+            "description": "成功回傳"
+          }
+        },
+        "summary": "坐標查地段號 / 地段號宗地定位",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasAttrQuery/{county}/{sect}/{landno}": {
+      "get": {
+        "description": "指定地號查詢土地標示資料",
+        "operationId": "MapsCAD_007",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼或簡式)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadasAttrQueryItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定地號查詢土地標示資料",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/other/GetLandSecInfoNlsc/{CTY}/{SECT}": {
+      "get": {
+        "description": "地段代碼回傳測繪段籍屬性",
+        "operationId": "MapsCAD_008",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "CTY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "SECT",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/SysdatSecItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "地段代碼回傳測繪段籍屬性",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/other/GetLandSecInfoNlsc/{CTY}/{SECT}/{EXT}": {
+      "get": {
+        "description": "地段代碼回傳測繪段籍屬性",
+        "operationId": "MapsCAD_008_1",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "CTY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "SECT",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "段延伸碼",
+            "in": "path",
+            "name": "EXT",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/SysdatSecItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "地段代碼回傳測繪段籍屬性",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/idc/AddressQueryLand/{queryString}": {
+      "get": {
+        "description": "指定門牌查詢地號",
+        "operationId": "MapsCAD_009",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressLandList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定門牌查詢地號",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/idc/AddressQueryLand/{queryString}/{num}": {
+      "get": {
+        "description": "指定門牌查詢地號",
+        "operationId": "MapsCAD_009_1",
+        "parameters": [
+          {
+            "description": "搜尋字串",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "回傳數量(預設為1)",
+            "in": "path",
+            "name": "num",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressLandList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定門牌查詢地號",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasLandNoQuery/{area}": {
+      "get": {
+        "description": "指定範圍查詢地號清單",
+        "operationId": "MapsCAD_010",
+        "parameters": [
+          {
+            "description": "多邊形坐標(x1,y1,x2,y2,x3,y3...)",
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandNoList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定範圍查詢地號清單",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasLandNoQuery/{area}/{epsg}": {
+      "get": {
+        "description": "指定範圍查詢地號清單",
+        "operationId": "MapsCAD_010_1",
+        "parameters": [
+          {
+            "description": "多邊形坐標(x1,y1,x2,y2,x3,y3...)",
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326為預設、3825、3826)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandNoList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定範圍查詢地號清單",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasLandNoQuery/{area}/{epsg}/{within}": {
+      "get": {
+        "description": "指定範圍查詢地號清單",
+        "operationId": "MapsCAD_010_2",
+        "parameters": [
+          {
+            "description": "多邊形坐標(x1,y1,x2,y2,x3,y3...)",
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326為預設、3825、3826)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "判定方式(預設未填為相交，填WithIn為內含)",
+            "in": "path",
+            "name": "within",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandNoList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定範圍查詢地號清單",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/dmaps/CadasLandInfo/{county}/{sect}/{landno}": {
+      "get": {
+        "description": "指定地號查詢建號列表與土地權利人類別",
+        "operationId": "MapsCAD_011",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼或簡式)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadasLandInfoItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定地號查詢建號列表與土地權利人類別",
+        "tags": [
+          "CAD"
+        ]
+      }
+    },
+    "/other/TownVillagePointQuery/{x}/{y}": {
+      "get": {
+        "description": "單點坐標回傳行政區(地政)",
+        "operationId": "MapsCOM_001",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownVillageItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "單點坐標回傳行政區(地政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/TownVillagePointQuery/{x}/{y}/{epsg}": {
+      "get": {
+        "description": "單點坐標回傳行政區(地政)",
+        "operationId": "MapsCOM_001_1",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設使用經緯度4326)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownVillageItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "單點坐標回傳行政區(地政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/TownVillagePointQuery1/{x}/{y}": {
+      "get": {
+        "description": "單點坐標回傳行政區(戶政)",
+        "operationId": "MapsCOM_002",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownVillageItemSimple"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "單點坐標回傳行政區(戶政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/TownVillagePointQuery1/{x}/{y}/{epsg}": {
+      "get": {
+        "description": "單點坐標回傳行政區(戶政)",
+        "operationId": "MapsCOM_002_1",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設使用經緯度4326)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownVillageItemSimple"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "單點坐標回傳行政區(戶政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/ListCounty": {
+      "get": {
+        "description": "代碼服務－縣市清單",
+        "operationId": "MapsCOM_003",
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountyItemList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－縣市清單",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/ListTown/{county}": {
+      "get": {
+        "description": "代碼服務－鄉鎮市區清單(地政)",
+        "operationId": "MapsCOM_004",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownItemList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－鄉鎮市區清單(地政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/ListTown1/{county}": {
+      "get": {
+        "description": "代碼服務－鄉鎮市區清單(戶政)",
+        "operationId": "MapsCOM_005",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/TownItemList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－鄉鎮市區清單(戶政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/ListLandSection/{county}/{town}": {
+      "get": {
+        "description": "代碼服務－地段清單",
+        "operationId": "MapsCOM_006",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼",
+            "in": "path",
+            "name": "town",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectItemList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－地段清單",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/ListVillage/{CTY}/{TOWN}": {
+      "get": {
+        "description": "代碼服務－村里清單",
+        "operationId": "MapsCOM_007",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "CTY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼（地政系統代碼，ListTown1 的 towncode01 代碼）",
+            "in": "path",
+            "name": "TOWN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/VillageList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－村里清單",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/GetMapVillage/{CTY}/{TOWN}/{VILLAGE}": {
+      "get": {
+        "description": "代碼服務－村里圖形(戶政)",
+        "operationId": "MapsCOM_008",
+        "parameters": [
+          {
+            "description": "縣市代碼（可填空值或NULL）",
+            "in": "path",
+            "name": "CTY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼（可填空值或NULL）",
+            "in": "path",
+            "name": "TOWN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "村里代碼（戶役政資訊系統資料代碼）",
+            "in": "path",
+            "name": "VILLAGE",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－村里圖形(戶政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/GetMapVillage/{CTY}/{TOWN}/{VILLAGE}/{CRS}": {
+      "get": {
+        "description": "代碼服務－村里圖形(戶政)",
+        "operationId": "MapsCOM_008_1",
+        "parameters": [
+          {
+            "description": "縣市代碼（可填空值或NULL）",
+            "in": "path",
+            "name": "CTY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼（可填空值或NULL）",
+            "in": "path",
+            "name": "TOWN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "村里代碼（戶役政資訊系統資料代碼）",
+            "in": "path",
+            "name": "VILLAGE",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設使用經緯度4326)",
+            "in": "path",
+            "name": "CRS",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "代碼服務－村里圖形(戶政)",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MarkBufferAnlys/edu/{x}/{y}/{radius}": {
+      "get": {
+        "description": "查詢文教設施",
+        "operationId": "MapsCOM_009",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標(經緯度)",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "半徑範圍(公尺)",
+            "in": "path",
+            "name": "radius",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "查詢文教設施",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MarkBufferAnlys/med/{x}/{y}/{radius}": {
+      "get": {
+        "description": "查詢醫療設施",
+        "operationId": "MapsCOM_010",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標(經緯度)",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "半徑範圍(公尺)",
+            "in": "path",
+            "name": "radius",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "查詢醫療設施",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MarkBufferAnlys/bus/{x}/{y}/{radius}": {
+      "get": {
+        "description": "查詢工商設施",
+        "operationId": "MapsCOM_011",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標(經緯度)",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "半徑範圍(公尺)",
+            "in": "path",
+            "name": "radius",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "查詢工商設施",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MarkBufferAnlys/dis/{x}/{y}/{radius}": {
+      "get": {
+        "description": "查詢鄰避設施",
+        "operationId": "MapsCOM_012",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標(經緯度)",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "半徑範圍(公尺)",
+            "in": "path",
+            "name": "radius",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "查詢鄰避設施",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MapLayerInfo": {
+      "get": {
+        "description": "圖層圖資說明",
+        "operationId": "MapsCOM_013",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "圖層圖資說明",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/MapLayerInfo/{layerCode}": {
+      "get": {
+        "description": "圖層圖資說明",
+        "operationId": "MapsCOM_013_1",
+        "parameters": [
+          {
+            "description": "圖層代碼(預設未填為回傳所有圖層)",
+            "in": "path",
+            "name": "layerCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "圖層圖資說明",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/idc/ListRoadM/{county}/{town}": {
+      "get": {
+        "description": "交叉路口-縣市鄉鎮市區查詢主要道路",
+        "operationId": "MapsCOM_014",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼（以ListTown1取得towncode01）",
+            "in": "path",
+            "name": "town",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "交叉路口-縣市鄉鎮市區查詢主要道路",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/idc/TextQueryRoad/{city}/{queryString}": {
+      "get": {
+        "description": "交叉路口-縣市道路關鍵字查詢主要道路",
+        "operationId": "MapsCOM_015",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "city",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "道路關鍵字",
+            "in": "path",
+            "name": "queryString",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadList_1"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "交叉路口-縣市道路關鍵字查詢主要道路",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/idc/ListRoadCross/{county}/{town}/{roadName}": {
+      "get": {
+        "description": "交叉路口-縣市鄉鎮市區路名查詢交叉路口",
+        "operationId": "MapsCOM_016",
+        "parameters": [
+          {
+            "description": "縣市代碼（地政系統代碼）",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼（以ListTown1取得towncode01）",
+            "in": "path",
+            "name": "town",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "主要道路名稱",
+            "in": "path",
+            "name": "roadName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrossRoadList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "交叉路口-縣市鄉鎮市區路名查詢交叉路口",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/LandUsePointQuery/{x}/{y}": {
+      "get": {
+        "description": "指定坐標回傳國土利用現況調查成果圖的屬性",
+        "operationId": "MapsCOM_017",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定坐標回傳國土利用現況調查成果圖的屬性",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/LandUsePointQuery/{x}/{y}/{epsg}": {
+      "get": {
+        "description": "指定坐標回傳國土利用現況調查成果圖的屬性",
+        "operationId": "MapsCOM_017_1",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定坐標回傳國土利用現況調查成果圖的屬性",
+        "tags": [
+          "COM"
+        ]
+      }
+    },
+    "/other/LandUseCompare/{year1}/{year2}/{p1}/{p2}": {
+      "get": {
+        "description": "指定國土利用現況調查成果圖比較",
+        "operationId": "MapsLUI_001",
+        "parameters": [
+          {
+            "description": "新年度",
+            "in": "path",
+            "name": "year1",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "舊年度",
+            "in": "path",
+            "name": "year2",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "範圍參數(鄉鎮市區代碼 或 範圍矩框的WGS84坐標)",
+            "in": "path",
+            "name": "p1",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "範圍參數(鄉鎮市區代碼 或 範圍矩框的WGS84坐標)",
+            "in": "path",
+            "name": "p2",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseCompareList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定國土利用現況調查成果圖比較",
+        "tags": [
+          "LUI"
+        ]
+      }
+    },
+    "/other/LandUseCompare/{year1}/{year2}/{towncode}": {
+      "get": {
+        "description": "指定國土利用現況調查成果圖比較",
+        "operationId": "MapsLUI_001_1",
+        "parameters": [
+          {
+            "description": "新年度",
+            "in": "path",
+            "name": "year1",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "舊年度",
+            "in": "path",
+            "name": "year2",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "鄉鎮市區代碼",
+            "in": "path",
+            "name": "towncode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseCompareList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "指定國土利用現況調查成果圖比較",
+        "tags": [
+          "LUI"
+        ]
+      }
+    },
+    "/other/LandUsePointYears/{year}/{x}/{y}": {
+      "get": {
+        "description": "歷年(或指定年分)國土利用現況調查成果圖屬性",
+        "operationId": "MapsLUI_002",
+        "parameters": [
+          {
+            "description": "指定民國年(0為歷年)",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "歷年(或指定年分)國土利用現況調查成果圖屬性",
+        "tags": [
+          "LUI"
+        ]
+      }
+    },
+    "/other/LandUsePointYears/{year}/{x}/{y}/{epsg}": {
+      "get": {
+        "description": "歷年(或指定年分)國土利用現況調查成果圖屬性",
+        "operationId": "MapsLUI_002_1",
+        "parameters": [
+          {
+            "description": "指定民國年(0為歷年)",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandUseList"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "歷年(或指定年分)國土利用現況調查成果圖屬性",
+        "tags": [
+          "LUI"
+        ]
+      }
+    },
+    "/dmaps/CadasMapQuery/{county}/{sect}": {
+      "get": {
+        "description": "指定地號查詢地籍圖",
+        "operationId": "MapsMAP_001",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定地號查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapQuery/{county}/{sect}/{landno}": {
+      "get": {
+        "description": "指定地號查詢地籍圖",
+        "operationId": "MapsMAP_001_1",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定地號查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapQuery/{county}/{sect}/{landno}/{type}": {
+      "get": {
+        "description": "指定地號查詢地籍圖",
+        "operationId": "MapsMAP_001_2",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檔案格式(gml, kml, shp)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定地號查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapQuery/{county}/{sect}/{landno}/{type}/{epsg}": {
+      "get": {
+        "description": "指定地號查詢地籍圖",
+        "operationId": "MapsMAP_001_3",
+        "parameters": [
+          {
+            "description": "縣市代碼",
+            "in": "path",
+            "name": "county",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地段代碼",
+            "in": "path",
+            "name": "sect",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "地號(8碼)",
+            "in": "path",
+            "name": "landno",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檔案格式(gml, kml, shp)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定地號查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapPointQuery/{pointX}/{pointY}": {
+      "get": {
+        "description": "指定坐標查詢地籍圖",
+        "operationId": "MapsMAP_002",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "pointX",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "pointY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定坐標查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapPointQuery/{pointX}/{pointY}/{epsg}": {
+      "get": {
+        "description": "指定坐標查詢地籍圖",
+        "operationId": "MapsMAP_002_1",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "pointX",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "pointY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮包 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定坐標查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/dmaps/CadasMapPointQuery/{pointX}/{pointY}/{epsg}/{returnType}": {
+      "get": {
+        "description": "指定坐標查詢地籍圖",
+        "operationId": "MapsMAP_002_2",
+        "parameters": [
+          {
+            "description": "X坐標",
+            "in": "path",
+            "name": "pointX",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Y坐標",
+            "in": "path",
+            "name": "pointY",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標類別代碼(4326、3826，預設將使用經緯度)",
+            "in": "path",
+            "name": "epsg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檔案格式(GML,KML,SHP)",
+            "in": "path",
+            "name": "returnType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 檔案 (GML / KML / Shapefile)",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Shapefile 壓縮檔 (zip)"
+              }
+            }
+          }
+        },
+        "summary": "指定坐標查詢地籍圖",
+        "tags": [
+          "MAP"
+        ]
+      }
+    },
+    "/other/RoutesQueryByDist/{beg}/{des}": {
+      "get": {
+        "description": "路徑規劃服務－距離最短路線",
+        "operationId": "MapsROU_001",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－距離最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesQueryByDist/{beg}/{des}/{type}": {
+      "get": {
+        "description": "路徑規劃服務－距離最短路線",
+        "operationId": "MapsROU_001_1",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "車種(汽車 car、步行 foot、汽車避開高速公路 avoid_highways，預設為汽車)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－距離最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesQueryByDist/{beg}/{des}/{type}/{format}": {
+      "get": {
+        "description": "路徑規劃服務－距離最短路線",
+        "operationId": "MapsROU_001_2",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "車種(汽車 car、步行 foot、汽車避開高速公路 avoid_highways，預設為汽車)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檔案格式(預設kmz、json、kml)",
+            "in": "path",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－距離最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesQueryByTime/{beg}/{des}": {
+      "get": {
+        "description": "路徑規劃服務－時間最短路線",
+        "operationId": "MapsROU_002",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－時間最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesQueryByTime/{beg}/{des}/{type}": {
+      "get": {
+        "description": "路徑規劃服務－時間最短路線",
+        "operationId": "MapsROU_002_1",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "車種(汽車 car、步行 foot、汽車避開高速公路 avoid_highways，預設為汽車)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－時間最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesQueryByTime/{beg}/{des}/{type}/{format}": {
+      "get": {
+        "description": "路徑規劃服務－時間最短路線",
+        "operationId": "MapsROU_002_2",
+        "parameters": [
+          {
+            "description": "起點(WGS84)",
+            "in": "path",
+            "name": "beg",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "終點(WGS84)",
+            "in": "path",
+            "name": "des",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "車種(汽車 car、步行 foot、汽車避開高速公路 avoid_highways，預設為汽車)",
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檔案格式(預設kmz、json、kml)",
+            "in": "path",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "障礙起點(WGS84),障礙終點(WGS84)",
+            "in": "query",
+            "name": "barrier",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 GIS 資料 (KML / KMZ / GeoJSON)",
+            "content": {
+              "application/vnd.google-earth.kml+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.google-earth.kmz": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "GeoJSON 格式 (FeatureCollection)"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－時間最短路線",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesNodes/{point}": {
+      "get": {
+        "description": "路徑規劃服務－節點查詢",
+        "operationId": "MapsROU_003",
+        "parameters": [
+          {
+            "description": "查詢點(支援WGS84及TWD97坐標系統)",
+            "in": "path",
+            "name": "point",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 CSV 資料",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "description": "CSV 格式內容"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－節點查詢",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesNodes/{point}/{crs}": {
+      "get": {
+        "description": "路徑規劃服務－節點查詢",
+        "operationId": "MapsROU_003_1",
+        "parameters": [
+          {
+            "description": "查詢點(支援WGS84及TWD97坐標系統)",
+            "in": "path",
+            "name": "point",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標代碼(EPSG:4326或EPSG:3826)",
+            "in": "path",
+            "name": "crs",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 CSV 資料",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "description": "CSV 格式內容"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－節點查詢",
+        "tags": [
+          "ROU"
+        ]
+      }
+    },
+    "/other/RoutesNodes/{point}/{crs}/{radius}": {
+      "get": {
+        "description": "路徑規劃服務－節點查詢",
+        "operationId": "MapsROU_003_2",
+        "parameters": [
+          {
+            "description": "查詢點(支援WGS84及TWD97坐標系統)",
+            "in": "path",
+            "name": "point",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "坐標代碼(EPSG:4326或EPSG:3826)",
+            "in": "path",
+            "name": "crs",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "檢索範圍(公尺)",
+            "in": "path",
+            "name": "radius",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 CSV 資料",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "description": "CSV 格式內容"
+                }
+              }
+            }
+          }
+        },
+        "summary": "路徑規劃服務－節點查詢",
+        "tags": [
+          "ROU"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "ADR",
+      "description": "門牌"
+    },
+    {
+      "name": "MAP",
+      "description": "地籍圖"
+    },
+    {
+      "name": "CAD",
+      "description": "地籍"
+    },
+    {
+      "name": "LUI",
+      "description": "國土利用"
+    },
+    {
+      "name": "ROU",
+      "description": "路徑規劃"
+    },
+    {
+      "name": "COM",
+      "description": "開放"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "ErrorObj": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TextQueryMapItem": {
+        "type": "object",
+        "xml": {
+          "name": "ITEM"
+        },
+        "properties": {
+          "CONTENT": {
+            "description": "完整名稱",
+            "type": "string"
+          },
+          "KEY": {
+            "description": "鍵值",
+            "type": "string"
+          },
+          "LOCATION": {
+            "description": "圖資位置(WGS84)",
+            "type": "string"
+          },
+          "REMARK": {
+            "description": "中文說明",
+            "type": "string"
+          }
+        }
+      },
+      "TextQueryMapList": {
+        "type": "array",
+        "xml": {
+          "name": "root",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/TextQueryMapItem"
+        }
+      },
+      "TextQueryAddressItem": {
+        "type": "object",
+        "xml": {
+          "name": "addressItem"
+        },
+        "properties": {
+          "content": {
+            "description": "完整門牌",
+            "type": "string"
+          },
+          "location": {
+            "description": "圖資位置(WGS84)",
+            "type": "string"
+          }
+        }
+      },
+      "TextQueryAddressList": {
+        "type": "array",
+        "xml": {
+          "name": "addressItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/TextQueryAddressItem"
+        }
+      },
+      "RoadLaneAlleyItem": {
+        "type": "object",
+        "xml": {
+          "name": "laneAlleyItem"
+        },
+        "properties": {
+          "lane": {
+            "description": "巷名",
+            "type": "string"
+          },
+          "alleys": {
+            "description": "弄名",
+            "type": "string"
+          }
+        }
+      },
+      "RoadLaneAlleyList": {
+        "type": "array",
+        "xml": {
+          "name": "laneAlleyItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/RoadLaneAlleyItem"
+        }
+      },
+      "TownVillageItem": {
+        "type": "object",
+        "xml": {
+          "name": "townVillageItem"
+        },
+        "properties": {
+          "ctyCode": {
+            "type": "string",
+            "description": "縣市代碼"
+          },
+          "ctyName": {
+            "type": "string",
+            "description": "縣市名稱"
+          },
+          "townCode": {
+            "type": "string",
+            "description": "鄉鎮市區代碼"
+          },
+          "townName": {
+            "type": "string",
+            "description": "鄉鎮市區名稱"
+          },
+          "officeCode": {
+            "type": "string",
+            "description": "地政事務所代碼"
+          },
+          "officeName": {
+            "type": "string",
+            "description": "地政事務所名稱"
+          },
+          "sectCode": {
+            "type": "string",
+            "description": "地段代碼"
+          },
+          "sectName": {
+            "type": "string",
+            "description": "地段名稱"
+          },
+          "villageCode": {
+            "type": "string",
+            "description": "村里代碼"
+          },
+          "villageName": {
+            "type": "string",
+            "description": "村里名稱"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorObj"
+          }
+        }
+      },
+      "TownVillageItemSimple": {
+        "type": "object",
+        "xml": {
+          "name": "townVillageItem"
+        },
+        "properties": {
+          "ctyCode": {
+            "type": "string",
+            "description": "縣市代碼"
+          },
+          "ctyName": {
+            "type": "string",
+            "description": "縣市名稱"
+          },
+          "townCode": {
+            "type": "string",
+            "description": "鄉鎮市區代碼"
+          },
+          "townName": {
+            "type": "string",
+            "description": "鄉鎮市區名稱"
+          },
+          "villageCode": {
+            "type": "string",
+            "description": "村里代碼"
+          },
+          "villageName": {
+            "type": "string",
+            "description": "村里名稱"
+          }
+        }
+      },
+      "CountyItem": {
+        "type": "object",
+        "xml": {
+          "name": "countyItem"
+        },
+        "properties": {
+          "countycode": {
+            "type": "string",
+            "description": "縣市代碼",
+            "example": "A"
+          },
+          "countyname": {
+            "type": "string",
+            "description": "縣市名稱",
+            "example": "臺北市"
+          }
+        }
+      },
+      "CountyItemList": {
+        "type": "array",
+        "xml": {
+          "name": "countyItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/CountyItem"
+        }
+      },
+      "TownItem": {
+        "type": "object",
+        "xml": {
+          "name": "townItem"
+        },
+        "properties": {
+          "towncode": {
+            "type": "string",
+            "description": "鄉鎮市區代碼"
+          },
+          "townname": {
+            "type": "string",
+            "description": "鄉鎮市區名稱"
+          }
+        }
+      },
+      "TownItemList": {
+        "type": "array",
+        "xml": {
+          "name": "townItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/TownItem"
+        }
+      },
+      "SectItem": {
+        "type": "object",
+        "xml": {
+          "name": "sectItem"
+        },
+        "properties": {
+          "office": {
+            "type": "string",
+            "description": "地所代碼"
+          },
+          "officestr": {
+            "type": "string",
+            "description": "地所名稱"
+          },
+          "sectcode": {
+            "type": "string",
+            "description": "地段代碼"
+          },
+          "sectstr": {
+            "type": "string",
+            "description": "地段名稱"
+          }
+        }
+      },
+      "SectItemList": {
+        "type": "array",
+        "xml": {
+          "name": "sectItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/SectItem"
+        }
+      },
+      "VillageItem": {
+        "type": "object",
+        "xml": {
+          "name": "village"
+        },
+        "properties": {
+          "villageId": {
+            "type": "string",
+            "description": "村里代碼（戶役政資訊系統資料代碼）"
+          },
+          "villageName": {
+            "type": "string",
+            "description": "村里名稱"
+          }
+        }
+      },
+      "VillageList": {
+        "type": "array",
+        "xml": {
+          "name": "villages",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/VillageItem"
+        }
+      },
+      "MarkItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "lon": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "string"
+          },
+          "marktype": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sname": {
+            "type": "string"
+          },
+          "addr": {
+            "type": "string"
+          },
+          "tel": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          }
+        }
+      },
+      "MarkList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MarkItem"
+        }
+      },
+      "LayerItem": {
+        "type": "object",
+        "properties": {
+          "layerCode": {
+            "type": "string"
+          },
+          "layerDate": {
+            "type": "string"
+          },
+          "layerInfo": {
+            "type": "string"
+          },
+          "layerName": {
+            "type": "string"
+          },
+          "layerSupply": {
+            "type": "string"
+          }
+        }
+      },
+      "LayerList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LayerItem"
+        }
+      },
+      "RoadItem": {
+        "type": "object",
+        "xml": {
+          "name": "road"
+        },
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "道路名稱"
+          }
+        }
+      },
+      "RoadList": {
+        "type": "array",
+        "xml": {
+          "name": "roads",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/RoadItem"
+        }
+      },
+      "RoadItem_1": {
+        "type": "object",
+        "xml": {
+          "name": "road"
+        },
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "道路名稱"
+          },
+          "townCode": {
+            "type": "string",
+            "description": "鄉鎮市區代碼"
+          },
+          "townName": {
+            "type": "string",
+            "description": "鄉鎮市區名稱"
+          }
+        }
+      },
+      "RoadList_1": {
+        "type": "array",
+        "xml": {
+          "name": "roads",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/RoadItem_1"
+        }
+      },
+      "CrossRoadItem": {
+        "type": "object",
+        "xml": {
+          "name": "crossRoad"
+        },
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "交叉路口名稱"
+          },
+          "x": {
+            "type": "string",
+            "description": "經度"
+          },
+          "y": {
+            "type": "string",
+            "description": "緯度"
+          }
+        }
+      },
+      "CrossRoadList": {
+        "type": "array",
+        "xml": {
+          "name": "crossRoads",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/CrossRoadItem"
+        }
+      },
+      "LandUseItem": {
+        "type": "object",
+        "xml": {
+          "name": "ITEM"
+        },
+        "properties": {
+          "YEAR": {
+            "type": "string",
+            "description": "圖磚年份"
+          },
+          "LYEAR": {
+            "type": "string",
+            "description": "調查年度"
+          },
+          "LMONTH": {
+            "type": "string",
+            "description": "調查月份"
+          },
+          "Lcode_C1": {
+            "type": "string",
+            "description": "一級分類代碼"
+          },
+          "Lname_C1": {
+            "type": "string",
+            "description": "一級分類名稱"
+          },
+          "Lcode_C2": {
+            "type": "string",
+            "description": "二級分類代碼"
+          },
+          "Lname_C2": {
+            "type": "string",
+            "description": "二級分類名稱"
+          },
+          "Lcode_C3": {
+            "type": "string",
+            "description": "三級分類代碼"
+          },
+          "LCODE": {
+            "type": "string",
+            "description": "三級分類代碼"
+          },
+          "NAME": {
+            "type": "string",
+            "description": "三級分類名稱"
+          }
+        }
+      },
+      "LandUseList": {
+        "type": "array",
+        "xml": {
+          "name": "root",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/LandUseItem"
+        }
+      },
+      "CadsPositionItem": {
+        "type": "object",
+        "xml": {
+          "name": "cadsPositionItem"
+        },
+        "properties": {
+          "repX": {
+            "type": "string",
+            "description": "代表點X"
+          },
+          "repY": {
+            "type": "string",
+            "description": "代表點Y"
+          },
+          "ldX": {
+            "type": "string",
+            "description": "左下X"
+          },
+          "ldY": {
+            "type": "string",
+            "description": "左下Y"
+          },
+          "rtX": {
+            "type": "string",
+            "description": "右上X"
+          },
+          "rtY": {
+            "type": "string",
+            "description": "右上Y"
+          }
+        }
+      },
+      "CadasMapImageItem": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "圖片(Base64)"
+          },
+          "lx": {
+            "type": "string",
+            "description": "左下X"
+          },
+          "ly": {
+            "type": "string",
+            "description": "左下Y"
+          },
+          "rx": {
+            "type": "string",
+            "description": "右上X"
+          },
+          "ry": {
+            "type": "string",
+            "description": "右上Y"
+          }
+        }
+      },
+      "CadasAttrQueryItem": {
+        "type": "object",
+        "properties": {
+          "AA05": {
+            "type": "string",
+            "description": "登記日期"
+          },
+          "AA10": {
+            "type": "string",
+            "description": "面積"
+          },
+          "AA11": {
+            "type": "string",
+            "description": "使用分區"
+          },
+          "AA12": {
+            "type": "string",
+            "description": "使用地類別"
+          },
+          "AA16": {
+            "type": "string",
+            "description": "公告現值"
+          },
+          "AA17": {
+            "type": "string",
+            "description": "公告地價"
+          }
+        }
+      },
+      "SysdatSecItem": {
+        "type": "object",
+        "xml": {
+          "name": "SysdatSecBean"
+        },
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "縣市名稱"
+          },
+          "ldcode": {
+            "type": "string",
+            "description": "地所名稱"
+          },
+          "scNo": {
+            "type": "string",
+            "description": "段代碼"
+          },
+          "scNoExt": {
+            "type": "string",
+            "description": "段延伸碼"
+          },
+          "town": {
+            "type": "string",
+            "description": "鄉鎮市區代碼"
+          },
+          "svway": {
+            "type": "string",
+            "description": "測量方法"
+          },
+          "svType": {
+            "type": "string",
+            "description": "測量類別"
+          },
+          "mYear": {
+            "type": "string",
+            "description": "成圖年度"
+          },
+          "mMonth": {
+            "type": "string",
+            "description": "成圖月份"
+          },
+          "coor": {
+            "type": "string",
+            "description": "坐標系統"
+          },
+          "wornst": {
+            "type": "string",
+            "description": "破損情形"
+          },
+          "errst": {
+            "type": "string",
+            "description": "誤謬情形"
+          },
+          "scale": {
+            "type": "string",
+            "description": "比例尺"
+          },
+          "dDate": {
+            "type": "string",
+            "description": "數化日期"
+          },
+          "rYear": {
+            "type": "string",
+            "description": "預計重測年度"
+          },
+          "ecoor": {
+            "type": "string",
+            "description": "數化整合坐標系統"
+          },
+          "ecoorsrc": {
+            "type": "string",
+            "description": "數化整合年月"
+          }
+        }
+      },
+      "AddressLandItem": {
+        "type": "object",
+        "xml": {
+          "name": "addressItem"
+        },
+        "properties": {
+          "content": {
+            "description": "完整門牌",
+            "type": "string"
+          },
+          "location": {
+            "description": "圖資位置(WGS84)",
+            "type": "string"
+          },
+          "office": {
+            "description": "地所代碼",
+            "type": "string"
+          },
+          "sect": {
+            "description": "地段代碼",
+            "type": "string"
+          },
+          "landno": {
+            "description": "地號",
+            "type": "string"
+          }
+        }
+      },
+      "AddressLandList": {
+        "type": "array",
+        "xml": {
+          "name": "addressItems",
+          "wrapped": true
+        },
+        "items": {
+          "$ref": "#/components/schemas/AddressLandItem"
+        }
+      },
+      "LandNoItem": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "description": "縣市代碼",
+            "type": "string"
+          },
+          "sect": {
+            "description": "地段代碼",
+            "type": "string"
+          },
+          "landList": {
+            "description": "地號清單",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "LandNoList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LandNoItem"
+        }
+      },
+      "CadasLandInfoItem": {
+        "type": "object",
+        "properties": {
+          "ownerType": {
+            "$ref": "#/components/schemas/OwnerTypeItem"
+          },
+          "buildList": {
+            "description": "建號清單",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OwnerTypeItem": {
+        "type": "object",
+        "properties": {
+          "銀行法人": {
+            "description": "權利人類別",
+            "type": "string"
+          },
+          "外國人": {
+            "description": "權利人類別",
+            "type": "string"
+          },
+          "本國人": {
+            "description": "權利人類別",
+            "type": "string"
+          },
+          "本國私法人": {
+            "description": "權利人類別",
+            "type": "string"
+          }
+        }
+      },
+      "LandUseCompareItem": {
+        "type": "object",
+        "xml": {
+          "name": "Change"
+        },
+        "properties": {
+          "County": {
+            "description": "縣市代碼",
+            "type": "string"
+          },
+          "Town": {
+            "description": "鄉鎮市區代碼",
+            "type": "string"
+          },
+          "Code2Before": {
+            "description": "舊分類代碼",
+            "type": "string"
+          },
+          "Code2After": {
+            "description": "新分類代碼",
+            "type": "string"
+          },
+          "Area": {
+            "description": "變遷面積",
+            "type": "string"
+          }
+        }
+      },
+      "LandUseCompareList": {
+        "type": "object",
+        "xml": {
+          "name": "LandUseCompare",
+          "wrapped": true
+        },
+        "properties": {
+          "Change": {
+            "type": "array",
+            "description": "變遷表",
+            "items": {
+              "$ref": "#/components/schemas/LandUseCompareItem"
+            }
+          },
+          "ImageURL": {
+            "type": "string",
+            "format": "uri",
+            "description": "變遷圖URL"
+          },
+          "ImageRect": {
+            "type": "string",
+            "description": "比對範圍座標 (xmin,ymin,xmax,ymax)"
+          }
+        }
+      },
+      "LISERVICERSGMSG": {
+        "type": "object",
+        "xml": {
+          "name": "LISERVICERSGMSG"
+        },
+        "properties": {
+          "STATUS": {
+            "type": "string",
+            "description": "狀態碼（0 代表成功）",
+            "example": "0"
+          },
+          "MESSAGE": {
+            "type": "string",
+            "description": "錯誤訊息或回傳說明",
+            "example": ""
+          },
+          "RETURNROWS": {
+            "type": "integer",
+            "description": "回傳筆數",
+            "example": 1
+          },
+          "RESPONSE": {
+            "type": "object",
+            "xml": {
+              "name": "RESPONSE"
+            },
+            "properties": {
+              "QUERYTYPE": {
+                "type": "string",
+                "example": "GETLANDNO"
+              },
+              "CITY": {
+                "type": "string",
+                "example": "B"
+              },
+              "SEC": {
+                "type": "string",
+                "example": "2013"
+              },
+              "NO": {
+                "type": "string",
+                "example": "03420000"
+              },
+              "STATUS": {
+                "type": "string",
+                "example": "OK"
+              }
+            }
+          }
+        }
+      },
+      "LISERVICERSGMSG_2": {
+        "type": "object",
+        "xml": {
+          "name": "LISERVICERSGMSG"
+        },
+        "properties": {
+          "STATUS": {
+            "type": "string",
+            "description": "狀態碼（0 代表成功）",
+            "example": "0"
+          },
+          "MESSAGE": {
+            "type": "string",
+            "description": "錯誤訊息或回傳說明",
+            "example": ""
+          },
+          "RETURNROWS": {
+            "type": "integer",
+            "description": "回傳筆數",
+            "example": 1
+          },
+          "RESPONSE": {
+            "type": "object",
+            "xml": {
+              "name": "RESPONSE"
+            },
+            "properties": {
+              "QUERYTYPE": {
+                "type": "string",
+                "example": "GETLANDPOSITIONLONGITUDELATITUDE"
+              },
+              "LONGITUDE": {
+                "type": "string",
+                "example": "120.631847"
+              },
+              "LATITUDE": {
+                "type": "string",
+                "example": "24.184712"
+              },
+              "STATUS": {
+                "type": "string",
+                "example": "OK"
+              }
+            }
+          }
+        }
+      },
+      "QryTileMapIndexResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sectStr": {
+              "type": "string"
+            },
+            "sect": {
+              "type": "string",
+              "description": "地段代碼",
+              "example": "2013"
+            },
+            "officeStr": {
+              "type": "string"
+            },
+            "office": {
+              "type": "string",
+              "description": "地政事務所代碼",
+              "example": "BC"
+            },
+            "landno": {
+              "type": "string",
+              "description": "地號（8碼）",
+              "example": "03420000"
+            },
+            "cx": {
+              "type": "number",
+              "format": "double",
+              "description": "視中心經度",
+              "example": 120.633983
+            },
+            "cy": {
+              "type": "number",
+              "format": "double",
+              "description": "視中心緯度",
+              "example": 24.153487
+            },
+            "lx": {
+              "type": "number",
+              "format": "double",
+              "description": "左下角經度",
+              "example": 120.633092
+            },
+            "ly": {
+              "type": "number",
+              "format": "double",
+              "description": "左下角緯度",
+              "example": 24.152848
+            },
+            "rx": {
+              "type": "number",
+              "format": "double",
+              "description": "右上角經度",
+              "example": 120.634876
+            },
+            "ry": {
+              "type": "number",
+              "format": "double",
+              "description": "右上角緯度",
+              "example": 24.153654
+            },
+            "extend": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

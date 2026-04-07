@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "3D建物模型(I3S格式)",
+    "description": "本文件描述一個多維度 I3S 服務API：\n1. 取得 3D建物模型(I3S格式) 資訊 API\n",
+    "version": "1.0.0",
+    "x-unique-id": "3DMAPSI3S_001"
+  },
+  "servers": [
+    {
+      "url": "https://i3s.nlsc.gov.tw",
+      "description": "I3S 環境主機"
+    }
+  ],
+  "paths": {
+    "/i3s/Service": {
+      "get": {
+        "summary": "取得 I3S 服務列表",
+        "description": "用來取得各縣市 I3S 服務的 url，以供介接使用。",
+        "responses": {
+          "200": {
+            "description": "成功回應"
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
